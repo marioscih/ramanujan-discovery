@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mario Sciacca},pdftitle={SIXTEEN - Note matematiche supplementari e dettagli di verifica},pdfsubject={SIXTEEN, 37a1, D = -427, p = 3},pdfcreator={}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\setlength{\parskip}{2pt plus 1pt}
+\title{\textsc{Sixteen}\\[4pt]\Large Note matematiche supplementari e dettagli di verifica}
+\author{Mario Sciacca\\[3pt]\small Independent Researcher}
+\date{5 dicembre 2026}
+\begin{document}
+\maketitle
+\renewcommand{\refname}{Riferimenti bibliografici}
+\section{Impostazione}
+
+Sia \(E:y^2+y=x^3-x\) la curva \(37\mathrm{a}1\), sia \(K=\Q(\sqrt{-427})\) e sia \(F_k\) il campo ring-class di \(\mathcal O_k=\Z+3^k\mathcal O_K\). Scriviamo \(H_k=\operatorname{Pic}(\mathcal O_k)\) e \(F_\infty=\bigcup_{k\ge0}F_k\). SIXTEEN dimostra \(E(F_\infty)=E(F_2)\simeq\Z^{16}\), con ranghi \(2,4,8,16\) rispettivamente su \(K,F_0,F_1,F_2\). Questa nota esplicita le verifiche locali e bibliografiche della prova e precisa il passaggio dal non-annullamento centrale ai gruppi di Mordell--Weil. Gli ingressi finiti per la deduzione sull'intera torre sono nel fascicolo SIXTEEN, §§2--3 e 5--6.
+
+\section{Il periodo torico e il valore centrale}
+
+\subsection{Segni locali e vettore test}
+
+Sia \(\phi\in S_2(\Gamma_0(37))\) la forma nuova di \(E\) con \(a_1=1\), \(\sigma\) la sua rappresentazione unitaria e \(\pi\) il trasferimento di Jacquet--Langlands. Fissiamo un carattere \(\chi\) di conduttore ring-class esatto \(c=3^k\), con \(c=1\) a \(k=0\). Come carattere idelico ha ordine finito, è banale su \(\A_\Q^\times\) e all'infinito e soddisfa \(\chi^\tau=\chi^{-1}\), dove \(\tau\) è l'automorfismo non banale di \(K/\Q\). Il carattere centrale di \(\sigma\) e di \(\pi\) è banale.
+
+L'algebra quaternionica \(B=(-19,-37)_\Q\) è ramificata a \(37,\infty\). A \(37\), \(-19\) è un non quadrato modulo \(37\), mentre \(-37\equiv1\bmod19\). Il posto reale e la reciprocità completano la verifica. Il discriminante fondamentale è \(-427=-7\cdot61\), con \(3,37\) inerti e \(7,61\) ramificati. Nel Teorema 1.8(2) di Cai--Shu--Tian \cite{CST} (CST), la condizione è
+\[
+  \epsilon_v^{\rm Rankin}=\chi_v(-1)\eta_v(-1)\operatorname{inv}(B_v),
+\]
+dove \(\eta\) è il carattere quadratico di \(K/\Q\) e \(\operatorname{inv}(B_v)\) vale \(+1\) nel caso scisso e \(-1\) nel caso di divisione. Per confrontare le convenzioni, sia \(w_v\) il prodotto dei segni locali sui posti di \(K\) sopra \(v\), con il carattere additivo composto con la traccia. L'induzione del parametro bidimensionale dà \(\epsilon_v^{\rm Rankin}=\eta_v(-1)w_v\). La costante di induzione compare al quadrato, pari a \(\eta_v(-1)\), e \(\chi_v(-1)=1\).
+
+A un primo buono scisso i due parametri ritorti sono duali e il prodotto dei segni è \(+1\). A un primo buono non scisso la restrizione del parametro non ramificato ha autocaratteri non ramificati di prodotto \(1\). I due fattori di torsione non ramificata nelle costanti epsilon si cancellano. Resta il quadrato della costante di \(\chi_v\), pari a \(1\), perché il carattere di traccia è invariante per coniugio, \(\chi_v^\tau=\chi_v^{-1}\) e \(\chi_v(-1)=1\). Ciò vale anche a \(3\) per \(\chi_3\) ramificato e a \(7,61\) con il carattere di traccia dall'estensione ramificata. A \(37\), \(\chi_{37}=1\) perché non è ramificato e l'uniformizzante razionale \(37\) genera il gruppo delle valutazioni di \(K_{37}\). Il cambiamento di base quadratico non ramificato rende banale il carattere di torsione della Steinberg, per cui il segno su \(K_{37}\) è \(-1\). Il fattore complesso di peso due ha segno \(-1\). Si ha quindi \(w_v=\operatorname{inv}(B_v)\) a ogni posto, la condizione di Rankin è soddisfatta e il segno globale è \(+1\). Per esempio \(\eta_7(-1)=-1\) e \(\eta_\infty(-1)=-1\), sicché la localizzazione dei segni negativi dipende dalla convenzione.
+
+Usiamo l'ordine massimale \(R\) e l'immersione data da \(\Omega=-2+3\omega+4e-2\omega e\) in SIXTEEN §2, dove \(\Omega^2-\Omega+107=0\). Sia \(b_k\in\widehat B^\times\) la traslazione del reticolo a \(3\) dal reticolo massimale a \(\Z_3+3^k\mathcal O_{K,3}\) nella base \(1,\Omega\), con componenti identità fuori da \(3\). L'ordine traslato \(\widehat R^{(k)}=b_k\widehat R b_k^{-1}\) è il completamento di un ordine massimale di discriminante ridotto \(37\). A \(3\) la sua intersezione con \(K_3\) è l'anello dei moltiplicatori del reticolo, cioè \(\Z_3+3^k\mathcal O_{K,3}\). Fuori da \(3\) l'intersezione è l'ordine massimale di \(K_v\), perché contiene l'immagine data di \(\mathcal O_{K,v}\) e gli elementi dell'ordine sono interi. Le immersioni sono dunque ottimali a ogni posto. L'ordine soddisfa la Definizione 1.3 e il §3B di CST. Le condizioni aggiuntive per livello e conduttore con un primo comune sono vacue, e a \(37\) l'ordine di divisione è l'unico massimale (CST Lemma 3.4). Qui \(\Sigma_1=\{37\}\), \(N_1=1\), \(N_2=37\) e \(c_1=c\).
+
+Su \(B^\times\backslash\widehat B^\times/\widehat R^\times\) prendiamo l'autofunzione reale \(f=(0,-1,1)\) nell'ordine delle classi giustificato al §4. Poniamo \(f_k(x)=f(xb_k)\). Fuori da \(37\) e dall'infinito \(f_k\) è invariante per le unità traslate richieste. A \(37\) la Steinberg trasferita è un carattere per la norma ridotta, banale sulle unità. Poiché \(K_{37}^\times=37^\Z\mathcal O_{K,37}^\times\) e il carattere centrale è banale, è banale su \(K_{37}^\times\), come \(\chi_{37}\). All'infinito il trasferimento di peso due è banale modulo il centro e \(\chi_\infty=1\). Vale dunque la Definizione 1.7 di CST per \(f_k\), vettore non nullo nella retta test per le Proposizioni 3.7--3.8. Sul lato duale si usa la scelta coniugata per \(\chi^{-1}\).
+
+\subsection{Normalizzazione e fattore a \texorpdfstring{\(3\)}{3}}
+
+Con \([x]_{R^{(k)}}\mapsto[xb_k]_R\), la classe di un idele torico \(t\) contribuisce \(f_k(t)=f(tb_k)\), esattamente il valore del fascicolo. A \(3\), \(\Omega(1)\equiv 2+2\omega\bmod3\), per cui il cambio da \(1,\omega\) a \(1,\Omega(1)\) è intero e invertibile. La moltiplicazione per \(s=2+\Omega\) dà così le direzioni etichettate da \(g_k^j\). Per la seconda radice si sceglie l'idele del primo di norma \(7\) con componente \(1\) a \(3\). Il suo ideale destro è \(\beta R\), con \(\beta=-2+\omega\), come certificato in SIXTEEN §2 dalla norma ridotta e da \((\bar\Omega-4)\beta\in7R\). Moltiplicare a sinistra per \(\beta^{-1}=\bar\beta/7\) riporta alla classe principale e agisce sul reticolo a \(3\) per \(\bar\beta\) a meno di un'unità scalare. È il trasporto impiegato per le etichette \(b g_k^j\). Su \(\Q\) il quoziente finito \(\operatorname{Pic}_{K/\Q}(\mathcal O_k)\) è \(H_k\). Il prodotto \(f_k\chi\) è costante sui laterali del sottogruppo compatto che definisce il quoziente del toro adelico. Tutti i laterali hanno la stessa massa di Haar. La media di Haar di probabilità sul sottogruppo archimedeo nel §1C di CST contribuisce \(1\) sulle funzioni costanti. Il fattore \(|H_k|/\operatorname{vol}\) del §2C (scritto anche nel Teorema 1.9) trasforma l'integrale adelico nella somma senza pesi. Nel (2-1) di CST il quoziente torico ha volume totale \(2L(1,\eta)\). Pertanto
+\[
+   P'_\chi(f_k)=\sum_{t\in H_k}f(tb_k)\chi(t)=P_{k,\chi}.
+\]
+Invertire la reciprocità scambia \(\chi\) con \(\chi^{-1}\) e coniuga la somma. Il quadrato del valore assoluto è invariato.
+
+Con la norma \((\phi,\phi)_{\Gamma_0(37)}
+ =\int_{\Gamma_0(37)\backslash\mathfrak H}|\phi(z)|^2\,dx\,dy\) del §1A di CST, il Teorema 1.10 (equivalentemente il Teorema 1.2) si specializza in
+\begin{equation}
+ L(E/K,\chi,1)=
+ \frac{4\pi^2\,(\phi,\phi)_{\Gamma_0(37)}}
+      {3^k\sqrt{427}}\,|P_{k,\chi}|^2 .
+ \label{eq:formula}
+\end{equation}
+Infatti \((37,427)=1=(37,c)\) dà \(\Sigma_D=\varnothing\) e \(\Sigma=\{\infty\}\) sia nel Teorema 1.8 sia nel Teorema 1.10. Quindi \(L^{(\Sigma)}(1/2,\pi,\chi)\) è il valore \(L\) con i fattori di Eulero ai posti finiti, in convenzione di peso due al punto \(1\). Sotto la radice compare \(427\cdot(3^k)^2\). Il nucleo relativo delle classi è banale e le unità di \(\mathcal O_k\) sono \(\{\pm1\}\), dunque \(u=\nu_{c_1}=1\). I tre pesi \(w_x\) valgono uno e la traslazione li preserva, perciò la norma di altezza di CST è \(\sum_x |f(x)|^2/w_x=2\). Nel Teorema 1.8, \(C_\infty=4\pi^3\) e la norma a livello \(U_0(37)\) del vettore nuovo di Whittaker è \((2\pi)^{-1}(\phi,\phi)_{\Gamma_0(37)}\), come nella prova del Teorema 1.10 a p.~2552. Con il fattore \(2^2\) del Teorema 1.8 si ottiene \eqref{eq:formula}. Il Teorema 1.9 non aggiunge un rapporto locale, perché ordine e vettori sono già quelli del Teorema 1.8. Ripristinare il fattore archimedeo moltiplica per una quantità finita e non nulla al centro.
+
+I controlli diretti seguenti usano i coefficienti di matrice di vettori unitari e le misure indicate di volta in volta. Verificano il non-annullamento locale indipendentemente da quello globale e sono compatibili con i fattori assemblati in CST §3D, Proposizione 3.12 e Lemmi 3.13--3.14. A un primo buono \(q\), sia \(M_d\) il coefficiente sferico alla distanza \(d\) nell'albero. Si ha \(M_0=1,\ (q+1)M_1=a_q\) e \(qM_{d+1}=a_qM_d-M_{d-1}\) per \(d\ge1\). Ai primi buoni inerti fuori dal conduttore il toro fissa il vertice massimale e il coefficiente è \(1\). Lo stesso vale a \(3\) per \(k=0\). A \(7,61\), un uniformizzante del toro ramificato sposta il vertice di un passo e il suo quadrato è un uniformizzante razionale per un'unità. Con Haar di probabilità l'integrale grezzo è
+\[
+ \frac12\left(1+\chi_q(\varpi_K)\frac{a_q}{q+1}\right)>0
+\]
+perché \(\chi_q(\varpi_K)=\pm1\) e \(|a_q|\le 2\sqrt q<q+1\). A un primo buono scisso \(q\), diamo massa \(1\) alle unità e indichiamo con \(z\) il valore del carattere su un passo di traslazione. L'integrale grezzo è \(S(z)+S(z^{-1})-1\), con
+\[
+ S(Z)=\sum_{d\ge0}M_d Z^d
+     =\frac{1-a_q Z/(q(q+1))}{1-a_q Z/q+Z^2/q}.
+\]
+Il prodotto dei denominatori è \(L_q(E/K,\chi,1)^{-1}\). Moltiplicando e semplificando si ottiene il rapporto
+\[
+ \frac{(q-1)\big((q+1)^2-a_q^2\big)}{q^2(q+1)}>0.
+\]
+A \(37\) e all'infinito le rette locali sono banali sui rispettivi tori proiettivi.
+
+A \(3\), \(a_3=-3\), quindi \(3M_2=a_3^2/4-1=5/4\). Per \(k\ge1\) prendiamo Haar di probabilità su \(T=\mathcal O_{K,3}^\times/\Z_3^\times\) e gli \(U_j\) del §3. Su \(T/U_k\), il coefficiente di matrice in \(t\) dipende dalla distanza fra \(\Lambda_k\) e \(t\Lambda_k\). Fuori da \(U_{k-1}/U_k\) la distanza è costante su ogni suo laterale: vale il doppio dei passi dopo l'ultimo antenato comune e il sottogruppo fissa il cammino di riferimento fino alla profondità \(k-1\). La primitività annulla la somma sul laterale. In \(U_{k-1}/U_k\) l'identità contribuisce \(1\), tutti gli altri elementi hanno distanza \(2\) e la somma dei loro caratteri vale \(-1\). Con \(n_k=4\cdot3^{k-1}\) risulta
+\[
+ J_3(\chi)=\frac{1-M_2}{n_k}=\frac{7}{12n_k}.
+\]
+A \(k=1\) il sottogruppo nel quoziente è l'intero gruppo di ordine quattro e il calcolo è identico. A \(3\), CST §3D, pp.~2567--2569, dà volume \(1\) per il toro compatto, poiché il campo quadratico locale è non ramificato e la differente assoluta della base è unitaria. Nella loro notazione il fattore grezzo \(\beta^0_3\) è dunque \(J_3\). Per \(k>0\), \(L_3(1/2,\pi,\chi)=1\), perché entrambi i caratteri di Satake ristretti diventano ramificati dopo la torsione. I parametri unitari soddisfano \(\alpha+\alpha^{-1}=-\sqrt{3}\), quindi
+\[
+ L_3(1,\pi,\mathrm{ad})=\frac{27}{14},\qquad
+ \frac{L_3(1,1_{\Q_3})}{(1+3^{-1})L_3(1,\pi,\mathrm{ad})}
+ =\frac{7}{12}.
+\]
+È precisamente \(1-M_2\) nel calcolo a p.~2568. Nel \(\beta_3\) normalizzato del §3A di CST il moltiplicatore di \(\beta^0_3\) è \((3/4)(27/14)/(9/8)=9/7\), per cui \(\beta_3=(3/4)^2\,3^{-k}\), come nella Proposizione 3.12. Per \(k=0\), \(L_3(1/2,\pi,\chi)=9/7\) e quindi \(\beta_3=1\). I fattori locali e di volume di CST tengono già conto di questi contributi. Non va moltiplicato di nuovo in \eqref{eq:formula}. Per l'equivalenza di non-annullamento bastano il coefficiente non nullo di \eqref{eq:formula} e l'identificazione del periodo. L'identità quantitativa richiede la convenzione di Haar, la norma della forma nuova e i pesi dichiarati.
+
+\section{Identificazione torica delle fibre}
+
+Poniamo \(\mathcal O=\mathcal O_{K,3}\), \(\Lambda_j=\Z_3+3^j\mathcal O\) e \(U_j=\Lambda_j^\times/\Z_3^\times\subset T\), con \(U_0=T\). Il reticolo \(\Lambda_j\) è un anello che contiene \(1\) ed è il proprio anello dei moltiplicatori. Un'unità del toro che stabilizza la classe di omotetia stabilizza anche il reticolo: ha determinante unitario e lo scalare dell'omotetia deve avere valutazione zero. Lo stabilizzatore è quindi \(U_j\).
+
+Per \(j\ge1\), i quattro vicini sono i sottoreticoli d'indice \(3\) corrispondenti alle rette di \(\Lambda_j/3\Lambda_j\). La retta generata da \(3^j\Omega\) dà \(3\Lambda_{j-1}\), ossia il padre. Le tre rimanenti danno
+\[
+ \Z_3(1+u3^j\Omega)+3^{j+1}\Z_3\Omega,\qquad u=0,1,2.
+\]
+Sono precisamente \((1+u3^j\Omega)\Lambda_{j+1}\). Infatti per l'equazione quadratica di \(\Omega\) la moltiplicazione manda il secondo generatore in una combinazione di \(3^{j+1}\Omega\) e del primo generatore con coefficiente unitario davanti a \(3^{j+1}\Omega\). Dunque \(U_j/U_{j+1}\) agisce in modo semplicemente transitivo sui tre figli. A \(j=0\), \(\mathbb F_9^\times/\mathbb F_3^\times\) agisce in modo semplicemente transitivo sulle quattro rette. Traslando per \(T\) si ottiene lo stesso risultato a ogni vertice dell'orbita.
+
+Per la descrizione idelica delle classi ring-class il nucleo di \(H_j\to H_0\) è \(T/U_j\): i gruppi di unità globali sono entrambi \(\{\pm1\}\), già assorbiti in \(\Z_3^\times\). Sopra ogni classe fissata di \(H_0\), la mappa \(H_{j+1}\to H_j\) è il quoziente per \(U_j/U_{j+1}\). Una scelta di sollevamento della classe di \(H_0\) trasla il raggio locale. Ciò comprende i due rappresentanti di SIXTEEN e il trasporto alla radice sopra la classe di norma \(7\). Il calcolo identifica le fibre prima del passaggio alle classi quaternioniche. La proiezione conserva le molteplicità dei quattro vicini anche quando alcuni hanno la stessa immagine.
+
+Poniamo \(\Theta_\ell=\sum_{t\in H_\ell}f(tb_\ell)[t]\). Siano \(\operatorname{pr}\) la proiezione degli anelli di gruppo e \(V\) il trasferimento che manda ogni elemento della base nella somma sulla sua fibra. La somma delle etichette dei tre figli a profondità positiva è quindi \(a_3\) volte l'etichetta del vertice meno l'etichetta del padre. Per le somme senza pesi di SIXTEEN segue \(\operatorname{pr}_{j+2,j+1}\Theta_{j+2}=-3\Theta_{j+1}-V\Theta_j\) per \(j\ge1\). Il quadro classico dell'albero e del toro è in Bertolini--Darmon \cite{BD}, §§1.1--1.2, pp.~6, 10--11, in particolare (14)--(19) per immersione, azione e filtrazione. La loro distribuzione sugli spigoli in (20) usa un autovalore unitario. Vatsal \cite{V}, §5.1, p.~19 del testo d'autore, punti (1), (3)--(5), descrive l'azione sui vertici e l'operatore dei \(p\)-vicini. Il calcolo qui svolto dà l'identificazione con i tre sollevamenti ring-class nelle convenzioni dei vertici a profondità positiva.
+
+\section{Le tre classi quaternioniche}
+
+Usiamo le coordinate \(1,\omega\) del modello scisso a \(3\), con \(\omega=(1+i)/2\) ed \(e=i^{-1}(j-1)\). La forma di traccia ridotta \(\operatorname{Trd}(a\bar b)\) su \(1,\omega,e,\omega e\) ha determinante \(37^2\). I quattro elementi generano un ordine, poiché i prodotti a coppie hanno coordinate intere, dunque \(R\) è massimale. Posto \(N=N(x+y\omega+ue+v\omega e)\), il calcolo della norma dà
+\[
+ 76N=19(2x+y-v)^2+(19y+2u+v)^2+148(u^2+uv+5v^2).
+\]
+Se \(N=3\) questo impone \(v=0\), poiché \(u^2+uv+5v^2=(u+v/2)^2+19v^2/4\). Allora \(|u|\le1\) e \(|19y+2u|\le\sqrt{228}\) forzano \(y=0\). Resta \(x^2+2u^2=3\), quindi le quattro soluzioni sono \(\pm(1+e),\pm(1-e)\).
+
+Nel modello locale \(j(w)=t\omega\bar w\), dove \(5t^2=-37,\ t\equiv1\bmod3\), l'elemento \(e\) scambia \(1\) e \(\omega\) modulo \(3\). Le coppie di norma tre danno quindi le rette di immagine generate da \((1,1)\) e \((1,-1)\). Un vicino d'indice tre di \(R\) è principale esattamente quando è \(\beta R\) per un \(\beta\in R\) di norma \(3\). Si confrontano la norma ridotta dell'ideale e il determinante locale, osservando che \(\beta\) è un'unità ai primi diversi da \(3\). Esattamente due dei quattro vicini di \([R]\) tornano pertanto a \([R]\).
+
+Sugiyama \cite{Su}, Esempio 4.2, dà tre classi, pesi \(1,1,1\) e
+\[
+ B(3)=
+ \begin{pmatrix}2&1&1\\1&0&3\\1&3&0\end{pmatrix}
+\]
+a permutazione simultanea. L'azione di Brandt è sulle classi di ideali destri, equivalentemente sui loro rappresentanti supersingolari. Il conteggio dei due vicini principali identifica \([R]\) con l'unica riga con elemento diagonale \(2\). I due elementi fuori diagonale di quella riga valgono entrambi uno, quindi le rette complementari \(\langle(1,0)\rangle,\langle(0,1)\rangle\) danno due classi non principali distinte. Ciò identifica i rappresentanti concreti usati da ogni testimone positivo di norma di SIXTEEN. In quest'ordine l'autospazio per \(a_3=-3\) è generato da \((0,-1,1)\). Scambiare i nomi delle due classi non principali cambia soltanto il segno globale.
+
+\section{Modelli ellittici e convenzione per i twist}
+
+La scheda \cite{LM} riporta i coefficienti minimali \([0,0,1,-1,0]\) di \(37\mathrm{a}1\). Il cambiamento \(X=4x,\ Y=8y+4\) dà l'identità polinomiale
+\[
+ Y^2-X^3+16X-16=64(y^2+y-x^3+x).
+\]
+Il suo inverso razionale è \(x=X/4,\ y=(Y-4)/8\), e il cambiamento si estende a un isomorfismo puntato delle curve proiettive lisce. Per \(C_d:Y^2=X^3-16d^2X+16d^3\), la sostituzione \(X=dX_1,\ Y=d\sqrt d\,Y_1\) moltiplica l'equazione di \(C_1\) per \(d^3\). La coniugazione di \(\sqrt d\) cambia l'isomorfismo per l'inversione ellittica, il che identifica \(C_d\) con il twist quadratico di classe \(d\). Le coppie nel calcolo dei ranghi razionali sono
+\[
+ (1,-427),\quad(-7,61),\quad(-3,1281),\quad(21,-183).
+\]
+In ciascuna coppia il secondo elemento è \(-427\) volte il primo modulo quadrati razionali.
+
+\section{Il passaggio a Mordell--Weil e la torre infinita}
+
+Nell'edizione pubblicata di Darmon--Rotger \cite{DR}, §6.3, pp.~665--668, \(\Pi_K\) comprende i caratteri ring-class di conduttore coprimo al conduttore di \(E\), con \((D_K,N_E)=1\). Il Corollario A1, p.~602, e il Teorema 6.10, p.~667, danno, con segno \(+1\) e \(K\) immaginario,
+\[
+ L(E/K,\chi,1)\ne0
+ \ \Longrightarrow\
+ \big(E(H_\chi)\otimes_{\Z}\overline{\Q}\big)^\chi=0,
+ \qquad H_\chi=F_k^{\ker\chi}.
+\]
+L'ipotesi ausiliaria della Definizione 6.8 riguarda \(K\) quadratico reale. Il primo ausiliario nella dimostrazione del Teorema 6.7 si può scegliere diverso dal primo della torre. Qui \(N_E=37\) è coprimo a \(427\) e a ogni \(3^k\), i caratteri sono banali sugli ideli razionali e il §2 verifica il segno per tutti.
+
+Per \(V_k=E(F_k)\otimes_{\Z}\overline{\Q}\), lo spazio di carattere \(\chi\) è contenuto in \(V_k^{\ker \chi}\), che per la traccia divisa per il grado coincide con \(E(H_\chi)\otimes_{\Z}\overline{\Q}\). Più in generale \(V_k^{\operatorname{Gal}(F_k/F_{k-1})}=V_{k-1}\). La semisemplicità in caratteristica zero identifica \(V_k/V_{k-1}\) con la somma degli spazi dei caratteri di conduttore esatto \(3^k\). I controlli ciclotomici finiti a \(k=3,4\) e l'argomento sulle valutazioni di SIXTEEN §3 danno \(P_{k,\chi}\ne0\) per tutti questi caratteri e per ogni \(k\) successivo. L'equazione \eqref{eq:formula} e il Teorema 6.10 danno quindi \(V_k=V_2\) per ogni \(k\ge2\).
+
+I due primi buoni \(2,11\) sono inerti in \(K\), e i loro ideali primi in \(K\) sono generati da interi razionali coprimi a \(3\). Si spezzano quindi in ogni \(F_k/K\). Gli ordini dei gruppi residui \(5\) e \(119\) eliminano tutta la torsione: la parte di ordine primo alla caratteristica si inietta in ciascun gruppo residuo e l'eventuale parte primaria a un posto si controlla all'altro. La differenza \(\sigma P-P\) per \(\sigma\in\operatorname{Gal}(F_k/F_2)\) è allora nulla, perché l'uguaglianza degli spazi razionali la rende di torsione. Si ottiene l'uguaglianza dei gruppi dei punti a ogni livello \(k\ge2\) e passando all'unione anche su \(F_\infty\). I ranghi verificati \(8,16\) su \(F_1,F_2\) rendono \(2\) il primo livello stabile. L'argomento sull'ordine analitico fornisce il minorante \(16\) dichiarato nel fascicolo.
+
+\section{Portata degli antecedenti}
+
+Shii \cite{Sh}, Teorema 1.2 e Corollario 1.3, dimostra un'inclusione di ideali di Fitting a livello finito e conseguenze per i caratteri nella \(\Z_p\)-estensione anticiclotomica inerte, nel caso supersingolare \(p\ge5\), sotto ipotesi sul numero di classi, sul tipo definito, sull'immagine residua e sulla ramificazione. La ricorrenza degli elementi theta nel §2 è un antecedente metodologico diretto. Abhishek--Ray--Karmakar \cite{ARK}, §1.2, Teorema C, e §5.4, Teorema 5.13, collegano gli invarianti theta a livello finito, per livelli sufficientemente grandi, agli invarianti di Iwasawa con segno per \(p\ge5\) inerte e \(a_p=0\), con le ipotesi dichiarate di tipo definito e sul discriminante e l'uguaglianza degli invarianti \(\mu\) con segno finiti.
+
+SIXTEEN usa la traccia supersingolare \(a_3=-3\). I controlli finiti conservano tutti i caratteri dei gruppi ring-class, inclusi i fattori di ordine primo a \(3\), e danno il primo livello stabile esplicito. Il rango e l'uguaglianza dei gruppi dei punti usano le discese finite eccezionali e il controllo della torsione. I due preprint non danno questa specializzazione. Gli elementi theta e la struttura per parità fanno parte degli antecedenti. Il confronto riguarda questa torre specifica.
+
+\input{bibliography.tex}
+\end{document}

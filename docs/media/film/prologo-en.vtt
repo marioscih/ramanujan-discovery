@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:05.700
+A number field. Above it, a tower of ever larger fields.
+
+2
+00:00:06.100 --> 00:00:11.700
+Each floor multiplies the one below. The tower never ends.
+
+3
+00:00:12.500 --> 00:00:18.900
+An elliptic curve lives in the tower. Its solutions form a group with 2, then 4, 8, 16 independent directions.
+
+4
+00:00:19.400 --> 00:00:25.700
+Then the group stops: it stays exactly the same while the fields keep growing.
+
+5
+00:00:26.400 --> 00:00:31.500
+Exact computation checks the floors up to a precise edge.
+
+6
+00:00:32.000 --> 00:00:39.400
+Beyond the edge, a proof guarantees the same conclusion for all the infinitely many floors.
+
+7
+00:00:40.400 --> 00:00:45.300
+The same tools reach a different object: a curve of genus two.
+
+8
+00:00:45.700 --> 00:00:49.600
+Two symmetries project it onto two elliptic curves: a point and its mirror image become one.
+
+9
+00:00:50.000 --> 00:00:54.200
+In its tower, the curve's points stop at the first floor. Their group, at the second.
+
+10
+00:00:54.600 --> 00:00:58.000
+Two proved results. Finite checks anyone can repeat.

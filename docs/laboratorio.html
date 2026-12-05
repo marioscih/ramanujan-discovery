@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quattro esperienze interattive sull’aritmetica di due torri ring-class. Four interactive experiences in the arithmetic of ring class towers.">
+  <meta name="theme-color" content="#0B111C">
+  <title>Ramanujan Discovery · Laboratorio</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#experiences" data-text="skip">Vai alle esperienze</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="./" aria-label="Ramanujan Discovery">
+        <img src="assets/mark.svg" alt="" width="34" height="34">
+        <span>RAMANUJAN <small>DISCOVERY</small></span>
+      </a>
+      <nav class="site-nav" data-aria="siteNav">
+        <a href="./" data-text="prologue">Prologo</a>
+        <a href="#experiences" data-text="experiences">Esperienze</a>
+        <a href="#evidence" data-text="evidence">Evidenze</a>
+      </nav>
+      <div class="language" role="group" data-aria="language">
+        <button type="button" lang="it" id="lang-it" aria-pressed="true" aria-label="Italiano">IT</button>
+        <button type="button" lang="en" id="lang-en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="main-title">
+      <div>
+        <p class="eyebrow" data-text="eyebrow">LABORATORIO · ARITMETICA DELLE TORRI</p>
+        <h1 id="main-title"><span data-text="hero1">Calcoli finiti.</span> <em data-text="hero2">Teoremi sull’infinito.</em></h1>
+      </div>
+      <p class="intro-copy" data-text="intro">I campi continuano a crescere. In una torre, il gruppo dei punti di una curva ellittica si ferma a rango 16. In un’altra, le soluzioni si fermano prima del Jacobiano.</p>
+    </section>
+
+    <section id="experiences" aria-label="Esperienze" data-aria="experiences">
+      <nav class="scene-nav" id="scene-nav" data-aria="experiences">
+        <button type="button" data-scene="infinity" aria-current="true"><strong>Infinity</strong><span data-text="tabInfinity">Fibre e livelli</span></button>
+        <button type="button" data-scene="sixteen"><strong>Sixteen</strong><span data-text="tabSixteen">Il rango 16</span></button>
+        <button type="button" data-scene="before"><strong>Before Stability</strong><span data-text="tabBefore">Tre soglie</span></button>
+        <button type="button" data-scene="emergence"><strong>Emergence</strong><span data-text="tabEmergence">Due quozienti</span></button>
+      </nav>
+      <article class="instrument" id="instrument" aria-labelledby="scene-heading">
+        <div class="instrument-head">
+          <div class="scene-name">
+            <p class="eyebrow" id="case-label">37a1 · −427 · p = 3</p>
+            <h2 id="scene-heading">Il bordo del calcolo</h2>
+          </div>
+          <div class="view-controls" role="group" data-aria="camera">
+            <button type="button" id="view" aria-pressed="false" data-text="plan">Vista 2D</button>
+            <button type="button" id="rotate" data-text="rotate">Ruota</button>
+            <button type="button" id="zoom-out" data-aria="zoomOut">−</button>
+            <button type="button" id="zoom-in" data-aria="zoomIn">+</button>
+            <button type="button" id="reset-camera" data-text="resetCamera">Centra</button>
+          </div>
+        </div>
+        <div class="instrument-grid">
+          <div class="visual">
+            <div class="stage" id="stage">
+              <svg id="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="diagram-title">Fibre del gruppo di classe</title>
+                <desc id="diagram-desc">Due pozzi di classi su cinque livelli.</desc>
+              </svg>
+            </div>
+            <div class="legend" id="legend" aria-label="Legenda" data-aria="legend"></div>
+            <div id="navigator" class="navigator"></div>
+          </div>
+          <aside class="inspector" aria-labelledby="inspector-label">
+            <p class="eyebrow" id="inspector-label" data-text="selected">OGGETTO IN ESAME</p>
+            <div id="reading" class="reading" role="status" aria-atomic="true"></div>
+            <div id="actions" class="actions"></div>
+            <p class="source" id="source"></p>
+          </aside>
+        </div>
+        <div class="instrument-foot">
+          <div class="export-actions" role="group" data-aria="tools">
+            <button type="button" id="motion" aria-pressed="false" data-text="motion">Moto ridotto</button>
+            <button type="button" id="share" data-text="share">Link allo stato</button>
+            <button type="button" id="snapshot" data-text="snapshot">Salva fotogramma</button>
+          </div>
+          <div id="share-panel" class="share-panel" hidden>
+            <label for="state-link" data-text="stateLink">URL dello stato</label>
+            <input id="state-link" type="url" readonly>
+          </div>
+        </div>
+        <p id="feedback" class="sr-only" role="status"></p>
+      </article>
+      <noscript><p>Attiva JavaScript per esplorare i diagrammi. Activate JavaScript to explore the diagrams. <a href="evidence/">Evidenze / Evidence</a></p></noscript>
+      <div class="scope-row">
+        <div>
+          <p class="eyebrow" id="scope-label"></p>
+          <p class="scope-claim" id="scope-claim"></p>
+        </div>
+        <div class="scope-copy">
+          <p id="scope-note"></p>
+          <a href="#evidence" data-text="mathEvidence">Verifica matematica</a>
+        </div>
+      </div>
+      <details class="data-details" id="exact-data">
+        <summary id="data-summary" data-text="exactData">Dati e identificazioni</summary>
+        <div id="table"></div>
+      </details>
+    </section>
+
+    <section class="evidence-section" id="evidence" aria-labelledby="evidence-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-text="replicable">VERIFICHE RIPRODUCIBILI</p>
+          <h2 id="evidence-heading" data-text="evidenceTitle">La console delle evidenze</h2>
+        </div>
+        <p data-text="evidenceIntro">Esegui i controlli finiti nel browser e confrontali con la portata delle affermazioni sulla torre.</p>
+      </div>
+      <div class="evidence-grid">
+        <article class="case-evidence">
+          <p class="eyebrow">37a1 · −427</p>
+          <h3 data-text="evidenceA">Gradi, fibre e riduzioni</h3>
+          <p data-text="testA">Forme quadratiche ridotte ai cinque livelli, regola delle fibre e conteggi della curva sui campi residui di ordine 4 e 121.</p>
+          <button type="button" class="primary" id="run-a" data-text="run">Esegui verifiche finite</button>
+          <div class="check-output" id="output-a" role="status" aria-atomic="true"></div>
+          <a href="evidence/#rank" class="case-link" data-text="readA" data-evidence="#rank">Leggi la scheda aritmetica</a>
+        </article>
+        <article class="case-evidence">
+          <p class="eyebrow">GENUS 2 · −7</p>
+          <h3 data-text="evidenceB">Modello e testimoni</h3>
+          <p data-text="testB">Separabilità modulo 3, punto esplicito, identità delle mappe. Calcoli aggiuntivi con PARI/GP e SymPy nella scheda tecnica.</p>
+          <button type="button" class="primary" id="run-b" data-text="run">Esegui verifiche finite</button>
+          <div class="check-output" id="output-b" role="status" aria-atomic="true"></div>
+          <a href="evidence/#genus" class="case-link" data-text="readB" data-evidence="#genus">Leggi la scheda aritmetico-geometrica</a>
+        </article>
+      </div>
+    </section>
+    <section class="recordings" aria-labelledby="recordings-title">
+      <h2 id="recordings-title" data-text="recordings">Registrazioni delle scene</h2>
+      <ul id="recording-links"></ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="evidence/#review" data-evidence="#review">RAMANUJAN DISCOVERY · Mario Sciacca — Independent Researcher</a>
+      <a href="evidence/" data-text="scopeEvidence" data-evidence="">Portata e fonti delle evidenze</a>
+    </div>
+  </footer>
+</body>
+</html>

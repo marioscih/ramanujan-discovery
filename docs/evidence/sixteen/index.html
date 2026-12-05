@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIXTEEN · Rango stabile 16 nella torre −427 · Ramanujan Discovery</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <main class="wrap notes">
+    <nav aria-label="SIXTEEN"><a href="../#rank">Evidenze</a><a href="../../laboratorio.html#scene=sixteen">Laboratorio</a><a href="#english" lang="en">English</a></nav>
+    <p class="eyebrow">RAMANUJAN DISCOVERY · SIXTEEN</p>
+    <h1>Rango stabile 16 nella torre −427</h1>
+    <p>Mario Sciacca — Independent Researcher</p>
+    <p class="claim">Per E = 37a1 e i campi ring-class Fₖ di conduttore 3ᵏ su K = ℚ(√−427), E(Fₖ) = E(F₂) ≃ ℤ¹⁶ per ogni k ≥ 2. I ranghi su K, F₀, F₁, F₂ sono 2, 4, 8, 16. Il livello 2 è il primo stabile. L’ordine analitico stabile ha minorante 16.</p>
+
+    <h2>Dimostrazione integrale</h2>
+    <ul>
+      <li>Enunciato e prova sull’intera torre. <a href="dossier/PROVA_INTEGRALE/FASCICOLO_RANGO_16.pdf">PDF</a> · <a href="dossier/PROVA_INTEGRALE/FASCICOLO_RANGO_16.md">Testo</a> · <a href="dossier/PROVA_INTEGRALE/FASCICOLO_RANGO_16.tex">TeX</a></li>
+      <li>Discese e torsione. <a href="dossier/ARITMETICA/LEGGIMI.md">Portata</a> · <a href="dossier/ARITMETICA/ranghi_37.gp">Script GP</a> · <a href="dossier/ARITMETICA/ranghi_37.log">Esecuzione di riferimento</a></li>
+      <li>Parte finita torica. <a href="dossier/PROVA_INTEGRALE/pic_37.gp">Gruppi di classe</a> · <a href="dossier/PROVA_INTEGRALE/pic_37.log">Esito</a> · <a href="dossier/PROVA_INTEGRALE/verifica_periodi_37.py">Verificatore Python</a> · <a href="dossier/PROVA_INTEGRALE/testimoni_norma.json">Testimoni</a> · <a href="dossier/PROVA_INTEGRALE/esito_periodi_37.json">Esito atteso</a></li>
+    </ul>
+
+    <h2>Note matematiche supplementari</h2>
+    <p>Le note accompagnano la dimostrazione integrale. Esplicitano i segni locali e il vettore test, la normalizzazione del periodo e il fattore a 3. Descrivono inoltre l’identificazione torica delle fibre, le tre classi quaternioniche, i modelli ellittici e il passaggio a Mordell–Weil con il Teorema 6.10 di Darmon–Rotger. Rinviano ai paragrafi del fascicolo per gli ingressi finiti.</p>
+    <ul>
+      <li>Italiano. <a href="note/SIXTEEN_NOTES_IT.pdf">PDF</a> · <a href="note/SIXTEEN_NOTES_IT.tex">TeX</a></li>
+      <li>English. <a href="note/SIXTEEN_NOTES_EN.pdf" lang="en">PDF</a> · <a href="note/SIXTEEN_NOTES_EN.tex" lang="en">TeX</a></li>
+      <li>Bibliografia comune · <a href="note/bibliography.tex">bibliography.tex</a> · Verificatore esatto · <a href="note/verify_sixteen_supplement.py">verify_sixteen_supplement.py</a> · <a href="note/README.md" lang="en">README</a></li>
+    </ul>
+
+    <h2>Come ripetere le verifiche</h2>
+    <p>Dalla cartella <code>dossier/PROVA_INTEGRALE</code> esegui i tre comandi e confronta gli esiti con i file di riferimento. Servono PARI/GP 2.15.4 e Python 3 con SymPy. I passaggi teorici per tutti i livelli sono nelle sezioni 3–6 del fascicolo.</p>
+    <pre><code>gp -fq &lt; pic_37.gp
+python3 -B verifica_periodi_37.py
+gp -fq -s 256000000 -D parisizemax=3000000000 &lt; ../ARITMETICA/ranghi_37.gp</code></pre>
+    <p>I controlli esatti delle note si ripetono dalla cartella <code>note</code>:</p>
+    <pre><code>python3 -I -B verify_sixteen_supplement.py</code></pre>
+    <p>I calcoli finiti ricostruiscono gruppi di classe, parte torica, discese e torsione. La conclusione sull’intera torre segue dalle deduzioni del fascicolo e dai due teoremi pubblicati che vi sono citati.</p>
+
+    <section id="english" lang="en">
+      <h2>Rank 16 and stability in the −427 tower</h2>
+      <p>Mario Sciacca — Independent Researcher</p>
+      <p class="claim">For E = 37a1 and the ring class fields Fₖ of conductor 3ᵏ over K = ℚ(√−427), E(Fₖ) = E(F₂) ≃ ℤ¹⁶ for every k ≥ 2. The ranks over K, F₀, F₁, F₂ are 2, 4, 8, 16. Level 2 is the first stable level. The stable analytic order is at least 16.</p>
+      <p>The full proof is written in Italian (links above). The <a href="note/SIXTEEN_NOTES_EN.pdf">English supplementary notes</a> (<a href="note/SIXTEEN_NOTES_EN.tex">TeX</a>) accompany it. They make explicit the local signs and test vector, the period normalization and the factor at 3, the toric identification of fibres, the three quaternionic classes, the elliptic models, and the passage to Mordell–Weil through Darmon–Rotger, Theorem 6.10. The finite checks recompute class groups, finite toric data, descents and torsion. Run the commands above with PARI/GP 2.15.4 and Python 3 with SymPy, and compare the results with the reference files. Sections 3–6 of the proof give the deductions for all levels.</p>
+      <p><a href="../en.html#rank">Evidence page</a> · <a href="../../laboratorio.html?lang=en#scene=sixteen">Laboratory</a></p>
+    </section>
+  </main>
+</body>
+</html>

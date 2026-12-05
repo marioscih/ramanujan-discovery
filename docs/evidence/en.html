@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematical evidence · Ramanujan Discovery</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="wrap notes">
+    <nav aria-label="Evidence navigation"><a href="../laboratorio.html?lang=en">Experiences and console</a><a href="./" lang="it">Italiano</a></nav>
+    <h1>Mathematical evidence</h1>
+    <p>The finite checks use fixed inputs for two ring class towers at the prime 3. The all-level statements describe the scope of the proof for each case.</p>
+    <p>Run the same checks as the browser console from the project root using the following command.</p>
+    <pre><code>node docs/evidence/checks.mjs</code></pre>
+    <p>The output distinguishes exact arithmetic from numerical diagnostics. <a href="schema.md">Data and scene schema</a></p>
+    <section id="rank" aria-labelledby="rank-head">
+      <h2 id="rank-head">37a1 in the tower of discriminant −427</h2>
+      <p>Let E be y² + y = x³ − x, K = ℚ(√−427), and Fₖ the ring class field of conductor 3ᵏ. F₀ is the Hilbert class field, with [F₀ : ℚ] = 4. The rank over K is 2.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">|Hₖ|</th><th scope="col">[Fₖ : ℚ]</th><th scope="col">Rank from proof</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">F₀</th><td>2</td><td>4</td><td>4</td></tr>
+            <tr><th scope="row">F₁</th><td>8</td><td>16</td><td>8</td></tr>
+            <tr><th scope="row">F₂</th><td>24</td><td>48</td><td>16</td></tr>
+            <tr><th scope="row">F₃</th><td>72</td><td>144</td><td>16</td></tr>
+            <tr><th scope="row">F₄</th><td>216</td><td>432</td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Finite checks</h3>
+      <ol>
+        <li>Count primitive reduced positive binary quadratic forms of discriminants −427·3²ᵏ for 0 ≤ k ≤ 4. By the ring class convention the class number is [Fₖ : K], and twice this count is [Fₖ : ℚ].</li>
+        <li>Check the fibers in the class model Hₖ ≃ C₂ × C<sub>nₖ</sub>, where n₀ = 1 and nₖ = 4·3ᵏ⁻¹ for positive k. Reduction of j partitions the next level. Each fiber has four children at the first step and three afterwards. The check takes the class group structure as input.</li>
+        <li>Count solutions on E over the prime residue fields of orders 2 and 11, including the point at infinity. For trace a at a prime ℓ, the quadratic extension count is (ℓ + 1)² − a². The counts over 𝔽₄ and 𝔽₁₂₁ are 5 and 119 respectively, which are coprime.</li>
+      </ol>
+      <h3>Proved results</h3>
+      <p class="claim">E(Fₖ) = E(F₂) ≃ ℤ¹⁶ for every k ≥ 2. For every primitive ring class character χ at level k ≥ 3, L(E/K, χ, 1) ≠ 0.</p>
+      <p>The proof determines the finite ranks and covers every higher level. The stable Mordell–Weil rank is 16. The stable analytic order has lower bound 16. The nodes in Infinity represent classes in Hₖ. The bracket describes primitive characters.</p>
+      <p>Result proved in the <a href="sixteen/#english">SIXTEEN dossier</a>, which contains the full proof, the data and the verifiers, with supplementary notes in Italian and English. The checks listed here can be reproduced. <a href="checks.mjs">Finite check source</a></p>
+    </section>
+    <section id="genus" aria-labelledby="genus-head">
+      <h2 id="genus-head">Three thresholds in the tower of discriminant −7</h2>
+      <p>X is the smooth projective model of y² = S(x) = −2(19x⁶ + 43x⁴ + x² + 1). Here K = ℚ(√−7), Fₖ is the ring class field of conductor 3ᵏ and F₀ = K. Write J = Jac(X).</p>
+      <h3>Reproducible arithmetic and maps</h3>
+      <ol>
+        <li>The sextic is monic and separable modulo 3. Its value at the derivative roots 0, ±1 is 1. Using x² = −1/3, the witness P⋆ = (√−3/3, 16√−3/9) satisfies 27y² = 27S(x) = −256.</li>
+        <li>The completed model of the factor E, labeled 19a1, is V² = U³ + U² − 9U − 59/4. For A it is V² = U³ + U² + U + 1/4. The maps are πₑ(x,y) = ((−17−19x²)/8, 19y/32) and πₐ(x,y) = ((−3−x⁻²)/8, −y/(32x³)). The second uses the chart x ≠ 0. The polynomial identities and the actions (−x,y) and (−x,−y) identify the two degree-2 quotients.</li>
+        <li>Pullback and pushforward give Φ: E×A → J and Ψ: J → E×A. Each diagonal term is [2]. The hyperelliptic involution acts by −1 and forces the cross terms to vanish. Duality and ΨΦ = [2] give degree 4 for each isogeny, with ΦΨ = [2] as well.</li>
+        <li>The symbolic check also verifies the 3-isogeny E → A, the cubic fiber and the division polynomial of A. The GP check verifies both traces −2 at 3, the ranks 0, 0, 1, 1 of the rational twists by 1, −7, −3, 21, and the cubic field discriminant −567. <a href="verifica_geometria.py">SymPy verifier</a> · <a href="ranghi_19.gp">PARI/GP verifier</a></li>
+      </ol>
+      <pre><code>cd docs/evidence
+python -B verifica_geometria.py
+gp -fq &lt; ranghi_19.gp</code></pre>
+      <p>Check for GEOMETRIA_19_PASS and RANGHI_19_PASS and confirm that the GP output contains no <code>***</code> diagnostics. The twist computations give rank 0 over F₀ and rank contributions at F₁.</p>
+      <h3>Geometric consequences under the rank plateau</h3>
+      <p class="claim"><strong>Premise.</strong> rk J(Fₖ) = 4 for every k ≥ 1. The proof of this premise is not included in this publication. Here the premise is assumed.</p>
+      <ol>
+        <li>The place at 3 is totally ramified. For E and A, both with good ordinary reduction, formal torsion is 3-primary and inertia acts on it cyclotomically. Conjugation inverts inertia in the dihedral tower, so the cyclotomic image has exponent at most 2. Thus formal torsion is killed by 3 and wild inertia fixes it. Each factor has at most one formal line. The division polynomial singles out the Galois-stable line of A generated by (0,0) in the uncompleted model. Its reduction is affine, so A has trivial formal torsion in the tower.</li>
+        <li>For a point R of a factor at level k ≥ 2, the premise and the isogeny make σR − R torsion for σ ∈ Gal(Fₖ/F₁). The difference reduces to zero. The map σ ↦ σR − R is a homomorphism to formal torsion, which has exponent 3, and factors through Gal(F₂/F₁). This gives stability from F₂, A(F₂) = A(F₁), and index at most 3 on E.</li>
+        <li>For z³ − 3z − 5 = 0, the quadratic resolvent and field discriminant −7·9² identify K(z) as a subfield of F₂ by the conductor–discriminant formula. The symbolic check gives a preimage on E of the point on A with first coordinate 5/7. Its first coordinate on E is (5z² + 18z + 5)/7, of degree 3 over ℚ, whereas [F₁ : ℚ] = 8. This gives a new point on E. The compositions [2] of Φ and Ψ are invertible on the quotients killed by 3. Thus J(F₂)/J(F₁) ≃ C₃ and J(Fₖ) = J(F₂) for k ≥ 2.</li>
+        <li>For R ∈ X(Fₖ) and σ as above, t = [σR − R] has trace zero and is torsion in the reduction kernel of J. The isogeny transfers the formal torsion bound to J, so 3t = 0 and σ fixes t. If t ≠ 0, the embedding in Pic¹ gives an orbit of three points with relative classes 0, t and 2t. The three consecutive pairs have the same difference t. In genus two, a nonzero difference admits at most two pairs by uniqueness of the hyperelliptic system. Thus X(Fₖ) = X(F₁) for k ≥ 1. <a href="https://doi.org/10.5802/jtnb.727">Rössler, lemma 2.6</a></li>
+      </ol>
+      <p>The witness P⋆ is defined over K(√−3) ⊂ F₁ and is new at F₁. The quadratic inclusion comes from the character of conductor 3. The rank jump 0 → 4, index 3 on J, and the curve witness give the minimal thresholds (1, 2, 1) for rank, Jacobian and points of X.</p>
+      <p>The console checks equations and finite data. The conclusions for the Jacobian and curve points use the implication above with its stated premise. <a href="checks.mjs">Console source</a></p>
+    </section>
+    <section id="review" aria-labelledby="review-head">
+      <h2 id="review-head">Scientific review</h2>
+      <p>Scientific author: Mario Sciacca — Independent Researcher. A targeted review states the case, the step to examine and the outcome that would resolve the question.</p>
+    </section>
+  </main>
+</body>
+</html>

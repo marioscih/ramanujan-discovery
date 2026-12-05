@@ -1,0 +1,6 @@
+depth 0 |H|=2 g=Qfb(1, 1, 107) b=Qfb(7, 7, 17)
+depth 1 |H|=8 g=Qfb(9, 3, 107) b=Qfb(7, 7, 139)
+depth 2 |H|=24 g=Qfb(81, -45, 113) b=Qfb(7, 7, 1237)
+depth 3 |H|=72 g=Qfb(113, -91, 707) b=Qfb(7, 7, 11119)
+depth 4 |H|=216 g=Qfb(113, -47, 6203) b=Qfb(7, 7, 100057)
+PIC_37_PASS

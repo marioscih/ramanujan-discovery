@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: dataset
+title: "RAMANUJAN DISCOVERY"
+abstract: >-
+  Two results on ring class towers at the prime 3. SIXTEEN: for the elliptic
+  curve 37a1 and the ring class fields F_k of conductor 3^k over Q(sqrt(-427)),
+  E(F_k) = E(F_2) is free of rank 16 for every k >= 2, with full proof, data
+  and verifiers. BEFORE STABILITY: minimal thresholds (1, 2, 1) for a genus-two
+  curve in the tower of Q(sqrt(-7)), deduced from a declared premise whose
+  proof is not included.
+authors:
+  - family-names: Sciacca
+    given-names: Mario
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: 2026-12-05
+url: "https://marioscih.github.io/ramanujan-discovery/"
+repository-code: "https://github.com/marioscih/ramanujan-discovery"
+keywords:
+  - elliptic curves
+  - Mordell-Weil rank
+  - ring class fields
+  - anticyclotomic towers
+  - genus two curves

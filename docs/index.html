@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Due torri di campi numerici al primo 3: un gruppo che si ferma a rango 16 e una curva di genere due con soglie (1, 2, 1). Two ring class towers at the prime 3.">
+  <meta name="theme-color" content="#04060b">
+  <title>Ramanujan Discovery</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/atlas/atlas.css">
+  <script type="module" src="assets/atlas/prologue.mjs"></script>
+</head>
+<body>
+  <a class="sr-only" href="#percorso" data-t="skip">Salta al percorso</a>
+  <header class="rd-top">
+    <a class="brand" href="./" aria-label="Ramanujan Discovery">
+      <img src="assets/mark.svg" alt="" width="30" height="30">
+      <span>RAMANUJAN<small>DISCOVERY</small></span>
+    </a>
+    <nav aria-label="Navigazione">
+      <a href="#percorso" data-t="navPath" class="hide-xs">Percorso</a>
+      <a href="#film" data-t="navFilm" class="hide-xs">Film</a>
+      <a id="nav-lab" href="laboratorio.html" data-t="navLab">Laboratorio</a>
+      <a id="nav-evidence" href="evidence/" data-t="navEvidence">Evidenze</a>
+      <span class="rd-lang" role="group" aria-label="Lingua · Language">
+        <button type="button" class="rd-btn" lang="it" aria-pressed="true">IT</button>
+        <button type="button" class="rd-btn" lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="prologue" aria-labelledby="prologue-title">
+      <h1 id="prologue-title" class="sr-only">Ramanujan Discovery · Prologo</h1>
+      <div id="prologue-stage" class="rd-stage"></div>
+      <p class="explore-note" data-t="exploreNote">Trascina per ruotare, rotella o pizzico per avvicinarti. I dati non cambiano con la vista.</p>
+      <div class="rd-controls" role="group" aria-label="Prologo">
+        <button type="button" class="rd-btn primary" id="play" aria-pressed="true">Pausa</button>
+        <label class="rd-scrub"><span class="sr-only">Tempo · Time</span><input id="scrub" type="range" min="0" max="58" step="0.01" value="0"><span class="marks" id="marks"></span></label>
+        <button type="button" class="rd-btn" id="explore" aria-pressed="false">Esplora</button>
+      </div>
+    </section>
+
+    <section class="rd-path" id="percorso" aria-labelledby="path-title">
+      <div class="lead">
+        <div>
+          <p class="rd-eyebrow" data-t="pathEyebrow">PERCORSO</p>
+          <h2 id="path-title" data-t="pathTitle">Dall'intuizione <em>alla prova</em></h2>
+        </div>
+        <p data-t="pathLead"></p>
+      </div>
+      <div class="rd-steps">
+        <div><p class="rd-eyebrow">01</p><b data-t="step1">Atlante</b><p data-t="step1p"></p></div>
+        <div><p class="rd-eyebrow">02</p><b data-t="step2">Laboratorio</b><p data-t="step2p"></p></div>
+        <div><p class="rd-eyebrow">03</p><b data-t="step3">Evidenze</b><p data-t="step3p"></p></div>
+      </div>
+
+      <div class="rd-atlas" id="atlante">
+        <div id="atlas-stage" class="rd-stage"></div>
+        <aside>
+          <div class="rd-seg" id="atlas-seg" role="group" aria-label="Esperienze · Experiences">
+            <button type="button" data-x="infinity" aria-pressed="true">Infinity<span>37a1 · −427</span></button>
+            <button type="button" data-x="sixteen" aria-pressed="false">Sixteen<span>37a1 · −427</span></button>
+            <button type="button" data-x="before" aria-pressed="false">Before Stability<span>g = 2 · −7</span></button>
+            <button type="button" data-x="emergence" aria-pressed="false">Emergence<span>g = 2 · −7</span></button>
+          </div>
+          <h3 id="atlas-title">Infinity</h3>
+          <p class="claim" id="atlas-claim"></p>
+          <label class="rd-level"><span id="atlas-value-label">Piano</span><input id="atlas-value" type="range" min="0" max="8" step="1" value="5"></label>
+          <div class="rd-seg" id="atlas-quotient" role="group" aria-label="Quoziente · Quotient" hidden>
+            <button type="button" data-q="E" aria-pressed="true">E<span>19a1</span></button>
+            <button type="button" data-q="A" aria-pressed="false">A<span>3-isogena · 3-isogenous</span></button>
+          </div>
+          <p class="rd-eyebrow" data-t="meaningTitle">Che cosa significa ogni segno</p>
+          <ul class="meaning" id="atlas-meaning"></ul>
+          <p class="status" id="atlas-status"></p>
+          <div class="go">
+            <a class="rd-btn primary" id="atlas-lab" href="laboratorio.html" data-t="openLab">Apri nel laboratorio</a>
+            <a class="rd-btn" id="atlas-evidence" href="evidence/" data-t="readEvidence">Leggi l'evidenza</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="rd-film" id="film">
+        <video id="film-video" controls preload="none" playsinline muted></video>
+        <div>
+          <p class="rd-eyebrow" data-t="filmEyebrow">FILM</p>
+          <h2 data-t="filmTitle" style="font-size:clamp(28px,3vw,42px)">Il prologo, come film autonomo</h2>
+          <p style="color:var(--muted);line-height:1.6" data-t="filmLead"></p>
+          <ul id="film-links"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rd-foot">
+    <span>RAMANUJAN DISCOVERY</span>
+    <span data-t="foot">Mario Sciacca — Independent Researcher</span>
+  </footer>
+  <noscript><p style="padding:2em">Attiva JavaScript per il prologo e l'atlante. Activate JavaScript for the prologue and the atlas. <a href="evidence/">Evidenze / Evidence</a></p></noscript>
+</body>
+</html>

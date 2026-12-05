@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mario Sciacca},pdftitle={SIXTEEN - Supplementary Mathematical Notes and Verification Details},pdfsubject={SIXTEEN, 37a1, D = -427, p = 3},pdfcreator={}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\setlength{\parskip}{2pt plus 1pt}
+\title{\textsc{Sixteen}\\[4pt]\Large Supplementary Mathematical Notes and Verification Details}
+\author{Mario Sciacca\\[3pt]\small Independent Researcher}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\section{Setup}
+
+Let \(E:y^2+y=x^3-x\) be \(37\mathrm{a}1\), let \(K=\Q(\sqrt{-427})\), and let \(F_k\) be the ring class field of \(\mathcal O_k=\Z+3^k\mathcal O_K\). Write \(H_k=\operatorname{Pic}(\mathcal O_k)\) and \(F_\infty=\bigcup_{k\ge0}F_k\). SIXTEEN proves \(E(F_\infty)=E(F_2)\simeq\Z^{16}\), with ranks \(2,4,8,16\) over \(K,F_0,F_1,F_2\), respectively. This note gives the local and bibliographic checks for the proof, and identifies the precise step that transfers central non-vanishing to Mordell--Weil. The finite inputs for the infinite-level argument are in the SIXTEEN dossier, §§2--3 and 5--6.
+
+\section{The toric period and the central value}
+
+\subsection{Local signs and the test vector}
+
+Let \(\phi\in S_2(\Gamma_0(37))\) be the newform of \(E\) with \(a_1=1\), \(\sigma\) its unitary representation and \(\pi\) its Jacquet--Langlands transfer. Fix a character \(\chi\) of exact ring class conductor \(c=3^k\), allowing \(c=1\) at \(k=0\). As an idelic character it is finite order, trivial on \(\A_\Q^\times\), trivial at infinity and satisfies \(\chi^\tau=\chi^{-1}\), where \(\tau\) is the nontrivial automorphism of \(K/\Q\). Both \(\sigma\) and its transfer have trivial central character.
+
+The quaternion algebra \(B=(-19,-37)_\Q\) is ramified at \(37,\infty\). At \(37\), \(-19\) is a nonsquare modulo \(37\), and at \(19\), \(-37\equiv 1\bmod19\). Infinity and reciprocity then give the claimed ramification. The fundamental discriminant is \(-427=-7\cdot61\), with \(3,37\) inert and \(7,61\) ramified. The local sign condition in Cai--Shu--Tian \cite{CST} (CST), Theorem 1.8(2), is
+\[
+  \epsilon_v^{\rm Rankin}=\chi_v(-1)\eta_v(-1)\operatorname{inv}(B_v),
+\]
+where \(\eta\) is the quadratic character of \(K/\Q\) and \(\operatorname{inv}(B_v)\) is \(+1\) in the split case and \(-1\) in the division case. To compare conventions, let \(w_v\) be the product of the local signs over \(K\) above \(v\), using the trace additive character on \(K\). Induction of the two-dimensional parameter gives \(\epsilon_v^{\rm Rankin}=\eta_v(-1)w_v\). The induction constant occurs squared, which gives \(\eta_v(-1)\), and \(\chi_v(-1)=1\).
+
+At a good split prime the two twisted parameters are dual, and their signs multiply to \(+1\). At a good nonsplit prime the restriction of the unramified parameter has unramified eigencharacters of product \(1\). The two unramified twist factors in their epsilon constants cancel. The remaining product is the square of the constant for \(\chi_v\), equal to \(1\) because the trace character is invariant under conjugation, \(\chi_v^\tau=\chi_v^{-1}\), and \(\chi_v(-1)=1\). This argument also applies at \(3\) for ramified \(\chi_3\) and at \(7,61\) with the trace character over the ramified extension. At \(37\), \(\chi_{37}=1\) since it is unramified and the rational uniformizer \(37\) generates the valuation group of \(K_{37}\). Unramified quadratic base change makes the Steinberg twisting character trivial, so the sign over \(K_{37}\) is \(-1\). The weight-two complex factor has sign \(-1\). Thus \(w_v=\operatorname{inv}(B_v)\) at every place, the Rankin condition holds, and the global sign is \(+1\). For example, \(\eta_7(-1)=-1\) and \(\eta_\infty(-1)=-1\), so which places have negative local signs depends on the convention.
+
+Use the maximal order \(R\) and the embedding determined by \(\Omega=-2+3\omega+4e-2\omega e\) in SIXTEEN §2, with \(\Omega^2-\Omega+107=0\). Write \(b_k\in\widehat B^\times\) for the lattice translation at \(3\) taking the maximal lattice to \(\Z_3+3^k\mathcal O_{K,3}\) in the basis \(1,\Omega\). Its components away from \(3\) are the identity. The translated order \(\widehat R^{(k)}=b_k\widehat R b_k^{-1}\) equals the completion of a maximal order of reduced discriminant \(37\). At \(3\) its intersection with \(K_3\) is the multiplier ring of the stated lattice, namely \(\Z_3+3^k\mathcal O_{K,3}\). Away from \(3\), the intersection is the maximal order of \(K_v\), since it contains the given image of \(\mathcal O_{K,v}\) and all order elements are integral. Thus the intersections are optimal at every place. The order satisfies CST Definition 1.3 and §3B. The extra conditions for conductor and level with a common prime are vacuous, and the division order at \(37\) is the unique maximal one (CST Lemma 3.4). Here \(\Sigma_1=\{37\}\), \(N_1=1\), \(N_2=37\) and \(c_1=c\).
+
+On \(B^\times\backslash\widehat B^\times/\widehat R^\times\) take the real eigenfunction \(f=(0,-1,1)\) in the order of the classes justified in §4 below. Put \(f_k(x)=f(xb_k)\). Away from \(37\) and infinity it is invariant under the required translated units. At \(37\) the transferred Steinberg representation is a character through the reduced norm, trivial on the units. Since \(K_{37}^\times=37^\Z\mathcal O_{K,37}^\times\) and the central character is trivial, it is trivial on \(K_{37}^\times\), as is \(\chi_{37}\). At infinity the weight-two transfer is trivial modulo the center, and \(\chi_\infty=1\). This verifies CST Definition 1.7 for \(f_k\). The vector is nonzero and belongs to the test line by Propositions 3.7--3.8. The same choice, with complex conjugation on the dual side, works for \(\chi^{-1}\).
+
+\subsection{Normalization and the factor at \texorpdfstring{\(3\)}{3}}
+
+Under \([x]_{R^{(k)}}\mapsto[xb_k]_R\), the class of a toric idele \(t\) contributes \(f_k(t)=f(tb_k)\), exactly the label in the dossier. At \(3\), \(\Omega(1)\equiv 2+2\omega\bmod3\), so the change from \(1,\omega\) to \(1,\Omega(1)\) is integral and invertible. Multiplication by \(s=2+\Omega\) thus gives the rays used to label \(g_k^j\). For the second root, choose the idele of the prime of norm \(7\) with unit component \(1\) at \(3\). Its right ideal is \(\beta R\), with \(\beta=-2+\omega\), as certified in SIXTEEN §2 by reduced norm and \((\bar\Omega-4)\beta\in7R\). Left multiplication by \(\beta^{-1}=\bar\beta/7\) puts it in the principal class and acts on the \(3\)-adic lattice by \(\bar\beta\) up to a scalar unit. This is the transport used for the \(b g_k^j\) labels. For \(\Q\), the finite quotient \(\operatorname{Pic}_{K/\Q}(\mathcal O_k)\) is \(H_k\). The product \(f_k\chi\) is constant on the cosets of the compact subgroup defining this quotient of the adelic torus. All cosets have the same Haar mass. The probability Haar average on the archimedean subgroup in CST §1C contributes \(1\) on constant functions, and the factor \(|H_k|/\operatorname{vol}\) in §2C (also written in Theorem 1.9) converts the adelic integral to the unweighted sum. In CST (2-1) the torus quotient has total volume \(2L(1,\eta)\). Therefore
+\[
+   P'_\chi(f_k)=\sum_{t\in H_k}f(tb_k)\chi(t)=P_{k,\chi}.
+\]
+Inverting the reciprocity convention replaces \(\chi\) by \(\chi^{-1}\) and conjugates this sum. The square of its absolute value is unchanged.
+
+With the norm \((\phi,\phi)_{\Gamma_0(37)}
+ =\int_{\Gamma_0(37)\backslash\mathfrak H}|\phi(z)|^2\,dx\,dy\) of CST §1A, the specialization of Theorem 1.10 (equivalently Theorem 1.2) is
+\begin{equation}
+ L(E/K,\chi,1)=
+ \frac{4\pi^2\,(\phi,\phi)_{\Gamma_0(37)}}
+      {3^k\sqrt{427}}\,|P_{k,\chi}|^2 .
+ \label{eq:formula}
+\end{equation}
+Indeed, \((37,427)=1=(37,c)\) gives \(\Sigma_D=\varnothing\) and \(\Sigma=\{\infty\}\) in Theorem 1.8 as well as Theorem 1.10, so \(L^{(\Sigma)}(1/2,\pi,\chi)\) is the \(L\)-value with the Euler factors at the finite places, in the weight-two convention at \(1\). The conductor term under the radical is \(427\cdot(3^k)^2\). The relative class kernel is trivial and the units of \(\mathcal O_k\) are \(\{\pm1\}\), so \(u=\nu_{c_1}=1\). The three weights \(w_x\) are one, and translating the order preserves them, giving the CST height norm \(\sum_x |f(x)|^2/w_x=2\). In the normalization of Theorem 1.8, \(C_\infty=4\pi^3\) and the paired Whittaker new vector has \(U_0(37)\)-level norm \((2\pi)^{-1}(\phi,\phi)_{\Gamma_0(37)}\), as in the proof of Theorem 1.10, p.~2552. With the factor \(2^2\) in Theorem 1.8 these are exactly the constants of \eqref{eq:formula}. Theorem 1.9 has no extra local ratio here, since the order and vectors already belong to Theorem 1.8. Restoring the archimedean factor multiplies by a finite nonzero value at the center.
+
+The following direct computations use matrix coefficients of unit vectors and specified local measures. They verify non-vanishing independently of any global vanishing and are consistent with the local factors assembled in CST §3D, Proposition 3.12 and Lemmas 3.13--3.14. For a good prime \(q\), write \(M_d\) for the spherical coefficient at tree distance \(d\). Then \(M_0=1,\ (q+1)M_1=a_q\), and \(qM_{d+1}=a_qM_d-M_{d-1}\) for \(d\ge1\). At good inert primes outside the conductor, the torus fixes the maximal vertex and the coefficient on it is \(1\). The same holds at \(3\) when \(k=0\). At \(7,61\), a local uniformizer of the ramified torus moves the vertex one step, and its square is a rational uniformizer times a unit. The raw integral for probability Haar measure is
+\[
+ \frac12\left(1+\chi_q(\varpi_K)\frac{a_q}{q+1}\right)>0
+\]
+because \(\chi_q(\varpi_K)=\pm1\) and \(|a_q|\le 2\sqrt q<q+1\). At split good \(q\), give the torus units mass \(1\) and let \(z\) be the character on one translation step. The raw integral is \(S(z)+S(z^{-1})-1\), where
+\[
+ S(Z)=\sum_{d\ge0}M_d Z^d
+     =\frac{1-a_q Z/(q(q+1))}{1-a_q Z/q+Z^2/q}.
+\]
+The two denominators multiply to \(L_q(E/K,\chi,1)^{-1}\). Multiplication and cancellation give the ratio
+\[
+ \frac{(q-1)\big((q+1)^2-a_q^2\big)}{q^2(q+1)}>0.
+\]
+At \(37\) and infinity the local lines are trivial on the corresponding projective tori.
+
+At \(3\), \(a_3=-3\), giving \(3M_2=a_3^2/4-1=5/4\). For \(k\ge1\), take probability Haar measure on \(T=\mathcal O_{K,3}^\times/\Z_3^\times\), with \(U_j\) as in §3 below. On \(T/U_k\), the matrix coefficient at \(t\) depends on the distance from \(\Lambda_k\) to \(t\Lambda_k\). Outside \(U_{k-1}/U_k\) this distance is constant on each \(U_{k-1}/U_k\)-coset. Indeed, the distance is twice the number of steps after the last common ancestor, and the subgroup fixes the reference path down to depth \(k-1\). Primitivity makes each such coset sum vanish. On \(U_{k-1}/U_k\) itself, the identity contributes \(1\), every other element has distance \(2\), and the sum of its character values is \(-1\). With \(n_k=4\cdot3^{k-1}\) this gives
+\[
+ J_3(\chi)=\frac{1-M_2}{n_k}=\frac{7}{12n_k}.
+\]
+At \(k=1\) the subgroup in the quotient is the full group of order four and the same calculation applies. At \(3\) CST §3D, pp.~2567--2569, gives the compact torus volume \(1\), since the quadratic extension is unramified and the absolute different of the base is the unit ideal. In their notation the raw \(\beta^0_3\) is therefore \(J_3\). For \(k>0\), \(L_3(1/2,\pi,\chi)=1\) because both restricted Satake characters become ramified after twisting. The unitary Satake parameters satisfy \(\alpha+\alpha^{-1}=-\sqrt{3}\), so
+\[
+ L_3(1,\pi,\mathrm{ad})=\frac{27}{14},\qquad
+ \frac{L_3(1,1_{\Q_3})}{(1+3^{-1})L_3(1,\pi,\mathrm{ad})}
+ =\frac{7}{12}.
+\]
+This is exactly \(1-M_2\) in the calculation on p.~2568. In the normalized \(\beta_3\) of CST §3A the multiplier on \(\beta^0_3\) is \((3/4)(27/14)/(9/8)=9/7\), hence \(\beta_3=(3/4)^2\,3^{-k}\), as in Proposition 3.12. At \(k=0\), \(L_3(1/2,\pi,\chi)=9/7\), so \(\beta_3=1\). These contributions are already accounted for by the CST local integrals and volume conversion. It is not an extra multiplier in \eqref{eq:formula}. For the equivalence of non-vanishing only the nonzero coefficient in \eqref{eq:formula} and the identification of the period are needed. An exact identity requires the stated Haar convention, newform norm and weights.
+
+\section{Toric identification of the fibres}
+
+Write \(\mathcal O=\mathcal O_{K,3}\), \(\Lambda_j=\Z_3+3^j\mathcal O\), and \(U_j=\Lambda_j^\times/\Z_3^\times\subset T\), with \(U_0=T\). The lattice \(\Lambda_j\) has multiplier ring \(\Lambda_j\) because it is a ring containing \(1\). A torus unit stabilizing its homothety class stabilizes the lattice itself: its determinant is a unit, so any scaling in the homothety has valuation zero. Its stabilizer is consequently \(U_j\).
+
+For \(j\ge1\) the four neighbours are the index-\(3\) sublattices corresponding to the lines of \(\Lambda_j/3\Lambda_j\). The line generated by \(3^j\Omega\) gives \(3\Lambda_{j-1}\), hence the parent. The other three give
+\[
+ \Z_3(1+u3^j\Omega)+3^{j+1}\Z_3\Omega,\qquad u=0,1,2.
+\]
+They are \((1+u3^j\Omega)\Lambda_{j+1}\): multiplication sends the second generator to a combination of \(3^{j+1}\Omega\) and the first generator with a unit coefficient on \(3^{j+1}\Omega\), by the quadratic equation of \(\Omega\). Thus \(U_j/U_{j+1}\) acts simply transitively on the three children. At \(j=0\), \(\mathbb F_9^\times/\mathbb F_3^\times\) acts simply transitively on the four lines. Translation by \(T\) gives the same assertion at every vertex of the toric orbit.
+
+By the idelic description of ring classes the kernel of \(H_j\to H_0\) is \(T/U_j\): the groups of global units are both \(\{\pm1\}\), already absorbed in \(\Z_3^\times\). The map \(H_{j+1}\to H_j\) above each fixed class of \(H_0\) is the quotient by \(U_j/U_{j+1}\). Any choice of a lift of the class of \(H_0\) translates the local ray. In particular this applies to the two representatives in SIXTEEN, including the transport at the root above the class of norm \(7\). The calculation proves the fibre identification before projecting to quaternionic classes. Projection preserves the multiplicities of the four neighbours even when different neighbours have the same image.
+
+Let \(\Theta_\ell=\sum_{t\in H_\ell}f(tb_\ell)[t]\). Write \(\operatorname{pr}\) for the group-ring projection and \(V\) for the transfer sending each basis element to the sum over its fibre. It follows that the sum of the three child labels at a vertex of positive depth equals \(a_3\) times the label of the vertex minus the parent label. This gives
+\(\operatorname{pr}_{j+2,j+1}\Theta_{j+2}=-3\Theta_{j+1}-V\Theta_j\) for \(j\ge1\) with the unweighted sums in SIXTEEN. The classical tree and torus framework is in Bertolini--Darmon \cite{BD}, §§1.1--1.2, pp.~6, 10--11, in particular (14)--(19) for the embedding, action and filtration. Their edge distribution in (20) uses a unit eigenvalue. Vatsal \cite{V}, §5.1, author text p.~19, items (1), (3)--(5), describes the vertex action and the \(p\)-neighbour Hecke operator. The lattice calculation here supplies the identification with the three class-group lifts in the present positive-depth convention.
+
+\section{The three quaternionic classes}
+
+Use the coordinates \(1,\omega\) of the split model at \(3\), with \(\omega=(1+i)/2\) and \(e=i^{-1}(j-1)\). The reduced trace form \(\operatorname{Trd}(a\bar b)\) on \(1,\omega,e,\omega e\) has determinant \(37^2\). These four elements span an order (their pairwise products have integral coordinates), hence \(R\) is maximal. With \(N=N(x+y\omega+ue+v\omega e)\), the norm computation gives
+\[
+ 76N=19(2x+y-v)^2+(19y+2u+v)^2+148(u^2+uv+5v^2).
+\]
+If \(N=3\) this implies \(v=0\) because \(u^2+uv+5v^2=(u+v/2)^2+19v^2/4\). Then \(|u|\le1\) and \(|19y+2u|\le\sqrt{228}\) force \(y=0\). The remaining equation is \(x^2+2u^2=3\), so the four solutions are \(\pm(1+e),\pm(1-e)\).
+
+In the local model \(j(w)=t\omega\bar w\), where \(5t^2=-37,\ t\equiv1\bmod3\), the element \(e\) exchanges \(1\) and \(\omega\) modulo \(3\). The two norm-three pairs therefore give the image lines spanned by \((1,1)\) and \((1,-1)\). An index-three neighbour of \(R\) is principal exactly when it is \(\beta R\) for a \(\beta\in R\) of norm \(3\). This follows by comparing the reduced ideal norm and the local determinant; at primes other than \(3\) such a \(\beta\) is a unit. Thus precisely two entries among the four neighbours of \([R]\) return to \([R]\).
+
+Sugiyama \cite{Su}, Example 4.2, gives three classes, weights \(1,1,1\), and
+\[
+ B(3)=
+ \begin{pmatrix}2&1&1\\1&0&3\\1&3&0\end{pmatrix}
+\]
+up to simultaneous permutation. The Brandt action is on right-ideal classes, equivalently on their supersingular representatives. The count of the two principal neighbours identifies \([R]\) with the unique row having diagonal entry \(2\). The two off-diagonal entries in that row are both one, so the complementary lines \(\langle(1,0)\rangle,\langle(0,1)\rangle\) give different nonprincipal classes. This identifies the concrete representatives used by every positive norm witness of SIXTEEN. In this order the eigenline for \(a_3=-3\) is spanned by \((0,-1,1)\). The two possible names for the nonprincipal classes change only the global sign.
+
+\section{Elliptic models and the twist convention}
+
+The database entry \cite{LM} gives the minimal coefficients \([0,0,1,-1,0]\) for \(37\mathrm{a}1\). The change \(X=4x,\ Y=8y+4\) gives the polynomial identity
+\[
+ Y^2-X^3+16X-16=64(y^2+y-x^3+x).
+\]
+Its rational inverse is \(x=X/4,\ y=(Y-4)/8\), and the change extends to a pointed isomorphism of the smooth projective curves. For \(C_d:Y^2=X^3-16d^2X+16d^3\), the substitution \(X=dX_1,\ Y=d\sqrt d\,Y_1\) multiplies the equation of \(C_1\) by \(d^3\). Conjugating \(\sqrt d\) changes that isomorphism by elliptic inversion, which proves that \(C_d\) is the quadratic twist of square class \(d\). The pairs in the rational rank computation are
+\[
+ (1,-427),\quad(-7,61),\quad(-3,1281),\quad(21,-183).
+\]
+In each pair, the second is \(-427\) times the first modulo rational squares.
+
+\section{The passage to Mordell--Weil and the infinite tower}
+
+In the published text of Darmon--Rotger \cite{DR}, §6.3, pp.~665--668, \(\Pi_K\) consists of ring class characters of conductor prime to the conductor of \(E\), with \((D_K,N_E)=1\). Corollary A1, p.~602, and Theorem 6.10, p.~667, give, for sign \(+1\) and \(K\) imaginary,
+\[
+ L(E/K,\chi,1)\ne0
+ \ \Longrightarrow\
+ \big(E(H_\chi)\otimes_{\Z}\overline{\Q}\big)^\chi=0,
+ \qquad H_\chi=F_k^{\ker\chi}.
+\]
+Their auxiliary hypothesis in Definition 6.8 applies to real quadratic \(K\). The auxiliary prime in the proof of Theorem 6.7 may be chosen at a different prime from the tower prime. Here \(N_E=37\) is coprime to \(427\) and to every \(3^k\), all the characters are trivial on the rational ideles, and §2 verifies the sign for all of them.
+
+For \(V_k=E(F_k)\otimes_{\Z}\overline{\Q}\), the \(\chi\)-space lies in \(V_k^{\ker \chi}\), which equals \(E(H_\chi)\otimes_{\Z}\overline{\Q}\) by the averaging trace. More generally \(V_k^{\operatorname{Gal}(F_k/F_{k-1})}=V_{k-1}\). Semisimplicity in characteristic zero identifies \(V_k/V_{k-1}\) with the sum of the character spaces of exact conductor \(3^k\). The finite cyclotomic checks at \(k=3,4\) and the valuation argument of SIXTEEN §3 give \(P_{k,\chi}\ne0\) for all these characters and for every later \(k\). Equation \eqref{eq:formula} and Theorem 6.10 thus give \(V_k=V_2\) for all \(k\ge2\).
+
+The two good primes \(2,11\) are inert in \(K\) and their prime ideals in \(K\) are generated by rational integers coprime to \(3\), so they split in every \(F_k/K\). The residue group orders \(5\) and \(119\) eliminate all torsion: prime-to-characteristic torsion injects at either good place, and the possible primary torsion at one place is tested at the other. The difference \(\sigma P-P\) for \(\sigma\in\operatorname{Gal}(F_k/F_2)\) is then zero, since equality of rational spaces makes it torsion. This proves equality of the point groups at every finite level \(k\ge2\), and their union gives the assertion over \(F_\infty\). The verified ranks \(8,16\) at \(F_1,F_2\) make \(2\) the first stable level. The argument for the analytic order supplies a lower bound of \(16\), as stated in the dossier.
+
+\section{Scope of the related results}
+
+Shii \cite{Sh}, Theorem 1.2 and Corollary 1.3, proves a finite-level Fitting-ideal inclusion and character-wise consequences in an inert anticyclotomic \(\Z_p\)-tower, for supersingular \(p\ge5\), subject to the class-number, definite, residual-image and ramification hypotheses. The theta recurrence in §2 is a direct methodological antecedent. Abhishek--Ray--Karmakar \cite{ARK}, §1.2, Theorem C, and §5.4, Theorem 5.13, relate finite-level theta invariants at sufficiently large levels to signed Iwasawa invariants for inert \(p\ge5\), \(a_p=0\), with the stated definite and discriminant hypotheses and equal finite signed \(\mu\)-invariants.
+
+SIXTEEN uses the supersingular trace \(a_3=-3\). Its finite-level checks retain every character of the full ring class groups, including the tame factors, and give the explicit first stable level. Its rank and equality of point groups use the exceptional finite descents and torsion argument. Neither of the two preprints gives this specialization; the overlapping theta and parity framework belongs to the antecedents. The comparison concerns this particular tower.
+
+\input{bibliography.tex}
+\end{document}

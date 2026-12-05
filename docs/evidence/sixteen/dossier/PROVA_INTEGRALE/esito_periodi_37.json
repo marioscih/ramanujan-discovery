@@ -1,0 +1,106 @@
+{
+  "result": "PERIODI_37_PASS",
+  "norm_witnesses": 160,
+  "levels": [
+    {
+      "k": 0,
+      "tested": 2,
+      "zero_labels": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "k": 1,
+      "tested": 6,
+      "zero_labels": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "mod3_branch_orders": [
+        null,
+        0,
+        null,
+        0,
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    {
+      "k": 2,
+      "tested": 16,
+      "zero_labels": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "mod3_branch_orders": [
+        null,
+        1,
+        2,
+        1,
+        2,
+        1,
+        null,
+        1
+      ]
+    },
+    {
+      "k": 3,
+      "tested": 48,
+      "zero_labels": [],
+      "mod3_branch_orders": [
+        3,
+        2,
+        6,
+        2,
+        4,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "k": 4,
+      "tested": 144,
+      "zero_labels": [],
+      "mod3_branch_orders": [
+        15,
+        7,
+        8,
+        7,
+        8,
+        7,
+        9,
+        7
+      ]
+    }
+  ]
+}

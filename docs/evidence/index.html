@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidenze matematiche · Ramanujan Discovery</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="wrap notes">
+    <nav aria-label="Navigazione delle evidenze"><a href="../laboratorio.html">Esperienze e console</a><a href="en.html" lang="en">English</a></nav>
+    <h1>Evidenze matematiche</h1>
+    <p>Le verifiche finite usano dati fissati per due torri ring-class al primo 3. Le frasi su tutti i livelli indicano il perimetro dimostrativo di ciascun caso.</p>
+    <p>Per ripetere le verifiche della console fuori dal browser, lancia il comando dalla radice del progetto.</p>
+    <pre><code>node docs/evidence/checks.mjs</code></pre>
+    <p>L’output distingue aritmetica esatta e diagnostica numerica. <a href="schema.md">Schema dei dati e delle scene</a></p>
+
+    <section id="rank" aria-labelledby="rank-head">
+      <h2 id="rank-head">37a1 nella torre di discriminante −427</h2>
+      <p>La curva è E: y² + y = x³ − x. Sia K = ℚ(√−427) e Fₖ il campo ring-class di conduttore 3ᵏ. F₀ è il campo di classe di Hilbert, con [F₀ : ℚ] = 4. Il rango su K è 2.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Livello</th><th scope="col">|Hₖ|</th><th scope="col">[Fₖ : ℚ]</th><th scope="col">Rango da prova</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">F₀</th><td>2</td><td>4</td><td>4</td></tr>
+            <tr><th scope="row">F₁</th><td>8</td><td>16</td><td>8</td></tr>
+            <tr><th scope="row">F₂</th><td>24</td><td>48</td><td>16</td></tr>
+            <tr><th scope="row">F₃</th><td>72</td><td>144</td><td>16</td></tr>
+            <tr><th scope="row">F₄</th><td>216</td><td>432</td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Verifiche finite</h3>
+      <ol>
+        <li>Contare le forme quadratiche binarie positive, primitive e ridotte per i discriminanti −427·3²ᵏ con 0 ≤ k ≤ 4. Per la convenzione ring-class il numero di classi è [Fₖ : K] e il doppio è [Fₖ : ℚ].</li>
+        <li>Nel modello di classi Hₖ ≃ C₂ × C<sub>nₖ</sub>, con n₀ = 1 e nₖ = 4·3ᵏ⁻¹ per k positivo, controllare che le riduzioni di j partizionino il livello superiore. Le fibre hanno 4 figli al primo passo e 3 ai successivi. Il verificatore assume la struttura del gruppo di classe quando controlla il modello.</li>
+        <li>Contare le soluzioni di E sui campi residui primi di ordine 2 e 11, includendo il punto all’infinito. Per la traccia a a un primo ℓ, il conteggio sulla quadratica è (ℓ + 1)² − a². I conteggi su 𝔽₄ e 𝔽₁₂₁ sono rispettivamente 5 e 119, coprimi.</li>
+      </ol>
+      <h3>Risultati dimostrati</h3>
+      <p class="claim">E(Fₖ) = E(F₂) ≃ ℤ¹⁶ per ogni k ≥ 2. Per ogni carattere ring-class primitivo χ di livello k ≥ 3 vale L(E/K, χ, 1) ≠ 0.</p>
+      <p>La prova determina i ranghi finiti e controlla i livelli successivi. Il rango aritmetico stabile è 16. L’ordine analitico stabile ha minorante 16. I nodi di Infinity sono classi di Hₖ. L’enunciato della parentesi riguarda i caratteri primitivi.</p>
+      <p>Risultato dimostrato nel <a href="sixteen/">dossier SIXTEEN</a>, che contiene la dimostrazione integrale, i dati e i verificatori, con le note supplementari in italiano e in inglese. Qui sono riproducibili i controlli indicati. <a href="checks.mjs">Sorgente delle verifiche finite</a></p>
+    </section>
+
+    <section id="genus" aria-labelledby="genus-head">
+      <h2 id="genus-head">Tre soglie nella torre di discriminante −7</h2>
+      <p>X è il modello liscio e proiettivo di y² = S(x) = −2(19x⁶ + 43x⁴ + x² + 1). Qui K = ℚ(√−7), Fₖ è il campo ring-class di conduttore 3ᵏ e F₀ = K. Scriviamo J = Jac(X).</p>
+      <h3>Aritmetica e mappe verificabili</h3>
+      <ol>
+        <li>Modulo 3 il sestico è monico e separabile. Ai tre zeri 0, ±1 della derivata vale 1. Sostituendo x² = −1/3, il testimone P⋆ = (√−3/3, 16√−3/9) soddisfa 27y² = 27S(x) = −256.</li>
+        <li>Il fattore E di etichetta 19a1 ha modello completato V² = U³ + U² − 9U − 59/4. Per A si ha V² = U³ + U² + U + 1/4. Le mappe sono πₑ(x,y) = ((−17−19x²)/8, 19y/32) e πₐ(x,y) = ((−3−x⁻²)/8, −y/(32x³)). La seconda formula vale nella carta x ≠ 0. Le identità delle equazioni e le azioni (−x,y) e (−x,−y) identificano i due quozienti di grado 2.</li>
+        <li>I pullback e pushforward dei quozienti danno Φ: E×A → J e Ψ: J → E×A. Su ciascun fattore il termine diagonale è [2]. L’involuzione iperellittica agisce come −1 e annulla i termini incrociati. Per dualità e ΨΦ = [2], le due isogenie hanno grado 4 e anche ΦΨ = [2].</li>
+        <li>Il controllo simbolico verifica anche la 3-isogenia E → A, la fibra cubica e il polinomio di divisione di A. Il controllo GP verifica le due tracce −2 a 3, i ranghi dei twist razionali per 1, −7, −3, 21 e il discriminante −567 del campo cubico. I ranghi dei twist sono 0, 0, 1, 1. <a href="verifica_geometria.py">Verificatore SymPy</a> · <a href="ranghi_19.gp">Verificatore PARI/GP</a></li>
+      </ol>
+      <pre><code>cd docs/evidence
+python -B verifica_geometria.py
+gp -fq &lt; ranghi_19.gp</code></pre>
+      <p>Controlla GEOMETRIA_19_PASS e RANGHI_19_PASS e verifica che l’output GP sia privo di diagnostica <code>***</code>. Il calcolo dei twist dà rango 0 su F₀ e contributi di rango al livello F₁.</p>
+      <h3>Conseguenze geometriche sotto il plateau</h3>
+      <p class="claim"><strong>Premessa.</strong> rk J(Fₖ) = 4 per ogni k ≥ 1. La dimostrazione di questa premessa non è inclusa in questa pubblicazione. Qui la premessa è assunta.</p>
+      <ol>
+        <li>Il posto sopra 3 è totalmente ramificato. Per E e A, di buona riduzione ordinaria, la torsione formale è 3-primaria e l’inerzia agisce su di essa per via ciclotomica. Il coniugio inverte l’inerzia della torre diedrale, quindi l’immagine ciclotomica ha esponente al più 2. La torsione formale è annullata da 3 e l’inerzia selvaggia la fissa. Ogni fattore ha al più una retta formale. La retta Galois-stabile di A è quella di (0,0) nel modello non completato, come si vede dal polinomio di divisione. Il punto ha riduzione affine e quindi A ha torsione formale nulla nella torre.</li>
+        <li>Per un punto R di un fattore al livello k ≥ 2, la premessa e l’isogenia rendono σR − R torsione per σ ∈ Gal(Fₖ/F₁). La differenza si riduce a zero. La mappa σ ↦ σR − R è un omomorfismo verso la torsione formale, con esponente 3, e fattorizza attraverso Gal(F₂/F₁). Ne seguono la stabilità da F₂, A(F₂) = A(F₁) e indice al più 3 per E.</li>
+        <li>Per z³ − 3z − 5 = 0, il risolvente quadratico e il discriminante di campo −7·9² identificano K(z) come sottocampo di F₂ per la formula conduttore–discriminante. La verifica simbolica dà una preimmagine del punto di ascissa 5/7 su A. La sua ascissa su E è (5z² + 18z + 5)/7, di grado 3 su ℚ, mentre [F₁ : ℚ] = 8. È un punto nuovo su E. Le composizioni [2] di Φ e Ψ sono invertibili sui quozienti annullati da 3. Quindi J(F₂)/J(F₁) ≃ C₃ e J(Fₖ) = J(F₂) per k ≥ 2.</li>
+        <li>Per R ∈ X(Fₖ) e σ come sopra, t = [σR − R] ha traccia nulla ed è torsione nel nucleo di riduzione di J. L’isogenia porta il controllo della torsione formale a J, quindi 3t = 0 e σ fissa t. Se t ≠ 0, l’immersione in Pic¹ dà un’orbita di tre punti con classi relative 0, t e 2t. Le tre coppie consecutive hanno la stessa differenza t. In genere due una differenza non nulla ammette al più due coppie, per l’unicità del sistema iperellittico. Ne segue X(Fₖ) = X(F₁) da k = 1. <a href="https://doi.org/10.5802/jtnb.727">Rössler, lemma 2.6</a></li>
+      </ol>
+      <p>Il testimone P⋆ è definito in K(√−3) ⊂ F₁ ed è nuovo su F₁. L’inclusione quadratica si legge dal carattere di conduttore 3. Il salto 0 → 4, l’indice 3 su J e il testimone sulla curva fissano le soglie minime (1, 2, 1) per rango, Jacobiano e punti di X.</p>
+      <p>La console verifica equazioni e dati finiti. Le conclusioni sul Jacobiano e sui punti usano l’implicazione appena esposta con la premessa dichiarata. <a href="checks.mjs">Sorgente della console</a></p>
+    </section>
+    <section id="review" aria-labelledby="review-head">
+      <h2 id="review-head">Revisione scientifica</h2>
+      <p>Autore scientifico: Mario Sciacca — Independent Researcher. Una revisione mirata indica il caso, il passaggio da verificare e l’esito che permetterebbe di risolvere la domanda.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:05.700
+Un campo di numeri. Sopra di esso, una torre di campi sempre più grandi.
+
+2
+00:00:06.100 --> 00:00:11.700
+Ogni piano moltiplica il precedente. La torre non finisce.
+
+3
+00:00:12.500 --> 00:00:18.900
+Nella torre vive una curva ellittica. Le sue soluzioni formano un gruppo con 2, poi 4, 8, 16 direzioni indipendenti.
+
+4
+00:00:19.400 --> 00:00:25.700
+Poi il gruppo si ferma: resta esattamente lo stesso, mentre i campi continuano a crescere.
+
+5
+00:00:26.400 --> 00:00:31.500
+Il calcolo esatto controlla i piani fino a un bordo preciso.
+
+6
+00:00:32.000 --> 00:00:39.400
+Oltre il bordo, una dimostrazione garantisce la stessa conclusione per tutti gli infiniti piani.
+
+7
+00:00:40.400 --> 00:00:45.300
+Gli stessi strumenti raggiungono un oggetto diverso: una curva di genere due.
+
+8
+00:00:45.700 --> 00:00:49.600
+Due simmetrie la proiettano su due curve ellittiche: un punto e il suo simmetrico diventano uno.
+
+9
+00:00:50.000 --> 00:00:54.200
+Nella sua torre, i punti della curva si fermano al primo piano. Il loro gruppo, al secondo.
+
+10
+00:00:54.600 --> 00:00:58.000
+Due risultati dimostrati. Verifiche finite che chiunque può ripetere.

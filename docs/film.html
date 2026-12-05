@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramanujan Discovery · Prologo</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/atlas/atlas.css">
+</head>
+<body class="cinema">
+  <main class="rd-stage" id="cinema" aria-label="Prologo animato"></main>
+  <script type="module">
+    import { mountStage } from "./assets/atlas/stage.mjs";
+    import { frameAt, CHAPTERS, DURATION } from "./assets/atlas/story.mjs";
+    const q = new URLSearchParams(location.search);
+    const lang = q.get("lang") === "en" ? "en" : "it";
+    const textless = q.get("text") === "0";
+    document.documentElement.lang = lang;
+    const stage = mountStage(document.getElementById("cinema"), { captions: !textless });
+    const finalLine = lang === "en" ? "Two ring class towers at the prime 3 · Mario Sciacca — Independent Researcher" : "Due torri ring-class al primo 3 · Mario Sciacca — Independent Researcher";
+    function draw(t) {
+      const st = frameAt(t, lang);
+      st.chapterText = textless ? "" : (CHAPTERS[st.chapter]?.[lang] ?? "");
+      if (textless) { st.hud = {}; st.legendText = []; st.caption = null; }
+      st.finalLine = textless ? "" : finalLine;
+      stage.apply(st, lang);
+    }
+    const ratio = Number(q.get("dpr") || 1);
+    stage.resize(ratio);
+    window.renderAt = t => { draw(t); return true; };
+    window.DURATION = DURATION;
+    if (q.get("mode") !== "render") {
+      let t0 = performance.now();
+      const loop = now => { const t = ((now - t0) / 1000) % DURATION; draw(t); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+      addEventListener("resize", () => stage.resize(ratio));
+    } else draw(Number(q.get("t") || 0));
+  </script>
+</body>
+</html>
